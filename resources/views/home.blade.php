@@ -8,16 +8,32 @@
 </head>
 <body>
 
-    <nav>
-        <h2>Beasify</h2>
+<nav>
+    <h2>Beasify</h2>
 
-        <div class="nav-menu">
-            <a href="/">Home</a>
-            <a href="#">Beasiswa</a>
-            <a href="#">Favorit</a>
-            <a href="#" class="btn-login">Login</a>
-        </div>
-    </nav>
+    <div class="nav-menu">
+        <a href="/">Home</a>
+        <a href="#">Beasiswa</a>
+        <a href="#">Favorit</a>
+
+        @auth
+            <a href="{{ route('profile.edit') }}">
+                {{ Auth::user()->name }}
+            </a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn-logout">
+                    Logout
+                </button>
+            </form>
+        @else
+            <a href="{{ route('login') }}" class="btn-login">
+                Login
+            </a>
+        @endauth
+    </div>
+</nav>
 
 <main>
     <section class="hero">
