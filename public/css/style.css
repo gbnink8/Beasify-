@@ -392,3 +392,24 @@ footer {
 .auth-bottom a:hover {
     text-decoration: underline;
 }
+
+.page-header {
+    padding: 40px 8%;
+    background-color: #F0FDFA;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.page-header p {
+    color: #555;
+    font-size: 15px;
+}
+
+.total-data {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}

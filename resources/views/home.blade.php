@@ -46,44 +46,39 @@
         </div>
     </section>
 
-    <section class="scholarship">
+<section class="scholarship">
     <h2>Beasiswa Terbaru</h2>
 
     <div class="card-container">
+        @forelse ($scholarships as $scholarship)
+            <div class="card">
+                <span class="status {{ $scholarship->status }}">
+                    {{ ucfirst($scholarship->status) }}
+                </span>
 
-        <div class="card">
-            <span class="status open">Open</span>
-            <h3>Beasiswa A</h3>
-            <p>Pemerintah</p>
-            <p>Jenjang: S1</p>
-            <p>Deadline: 30 Desember 2026</p>
-            <a href="#" class="btn-detail">Lihat Detail</a>
-        </div>
+                <h3>{{ $scholarship->name }}</h3>
 
-        <div class="card">
-            <span class="status open">Open</span>
-            <h3>Beasiswa B</h3>
-            <p>Perusahaan Swasta</p>
-            <p>Jenjang: S1</p>
-            <p>Deadline: 30 Desember 2026</p>
-            <a href="#" class="btn-detail">Lihat Detail</a>
-        </div>
+                <p>{{ $scholarship->provider }}</p>
 
-        <div class="card">
-            <span class="status closed">Closed</span>
-            <h3>Beasiswa C</h3>
-            <p>Universitas</p>
-            <p>Jenjang: S1</p>
-            <p>Deadline: 30 Desember 2026</p>
-            <a href="#" class="btn-detail">Lihat Detail</a>
-        </div>
+                <p>Kategori: {{ $scholarship->category }}</p>
 
+                <p>Jenjang: {{ $scholarship->education_level }}</p>
+
+                <p>Deadline: {{ date('d-m-Y', strtotime($scholarship->deadline)) }}</p>
+
+                <a href="#" class="btn-detail">Lihat Detail</a>
+            </div>
+        @empty
+            <p>Belum ada informasi beasiswa.</p>
+        @endforelse
     </div>
 
     <div class="see-all">
-        <a href="#">Lihat Semua Beasiswa &rarr;</a>
+        <a href="{{ route('scholarships.index') }}">
+            Lihat Semua Beasiswa &rarr;
+        </a>
     </div>
-    </section>
+</section>
 </main>
     <footer>
     <div class="footer-content">
@@ -95,7 +90,7 @@
         <div class="footer-menu">
             <h3>Navigasi</h3>
             <a href="/">Home</a>
-            <a href="#">Beasiswa</a>
+            <a href="{{ route('scholarships.index') }}">Beasiswa</a>
             <a href="#">Favorit</a>
         </div>
     </div>
