@@ -32,6 +32,10 @@
                     Login
                 </a>
             @endauth
+
+            @if (Auth::user()->role === 'admin')
+                 <a href="{{ route('admin.dashboard') }}">Admin</a>
+            @endif
         </div>
     </nav>
 

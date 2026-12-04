@@ -9,25 +9,29 @@
 <body>
 
     <nav>
-        <h2>Beasify</h2>
+    <h2>Beasify</h2>
 
-        <div class="nav-menu">
-            <a href="/">Home</a>
-            <a href="{{ route('scholarships.index') }}">Beasiswa</a>
-            <a href="{{ route('favorites.index') }}">Favorit</a>
+    <div class="nav-menu">
+        <a href="/">Home</a>
+        <a href="{{ route('scholarships.index') }}">Beasiswa</a>
+        <a href="{{ route('favorites.index') }}">Favorit</a>
 
-            <a href="{{ route('profile.edit') }}">
-                {{ Auth::user()->name }}
-            </a>
+        @if (Auth::user()->role === 'admin')
+            <a href="{{ route('admin.dashboard') }}">Admin</a>
+        @endif
 
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn-logout">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </nav>
+        <a href="{{ route('profile.edit') }}">
+            {{ Auth::user()->name }}
+        </a>
+
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn-logout">
+                Logout
+            </button>
+        </form>
+    </div>
+</nav>
 
     <main>
         <section class="page-header">
