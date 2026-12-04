@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Scholarship;
+use Illuminate\Http\Request;
 
 class ScholarshipController extends Controller
 {
@@ -13,10 +14,35 @@ class ScholarshipController extends Controller
         return view('home', compact('scholarships'));
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $scholarships = Scholarship::latest()->get();
+        $query = Scholarship::query();
+
+        if ($request->filled('search')) {
+            $query->where('name', 'like', '%' . $request->search . '%');
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+
+        if ($request->filled('education_level')) {
+            $query->where('education_level', $request->education_level);
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $scholarships = $query->latest()->get();
 
         return view('scholarships.index', compact('scholarships'));
+    }
+
+    public function show($id)
+    {
+        $scholarship = Scholarship::findOrFail($id);
+
+        return view('scholarships.show', compact('scholarship'));
     }
 }

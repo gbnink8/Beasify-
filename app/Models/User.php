@@ -46,4 +46,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function favorites()
+{
+    return $this->belongsToMany(
+        Scholarship::class,
+        'favorites',
+        'user_id',
+        'scholarship_id'
+    )->withTimestamps();
+}
 }

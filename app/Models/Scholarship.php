@@ -18,4 +18,14 @@ class Scholarship extends Model
         'status',
         'registration_link',
     ];
+
+    public function users()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'favorites',
+            'scholarship_id',
+            'user_id'
+        )->withTimestamps();
+    }
 }
