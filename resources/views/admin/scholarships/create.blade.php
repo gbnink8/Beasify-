@@ -4,50 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Beasiswa - Beasify</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/beasify.css') }}">
 </head>
-<body>
+<body class="beasify-admin">
 
-    <nav>
-        <h2>Beasify Admin</h2>
+    <div class="admin-layout">
 
-        <div class="nav-menu">
-            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-            <a href="{{ route('home') }}">Lihat Website</a>
+        @include('admin.scholarships.sidebar')
 
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn-logout">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </nav>
+        <main class="admin-main">
 
-    <main class="admin-form-container">
+            <a href="{{ route('admin.dashboard') }}" class="admin-back">
+                &larr; Kembali ke Dashboard
+            </a>
 
-        <a href="{{ route('admin.dashboard') }}" class="back-link">
-            &larr; Kembali ke Dashboard
-        </a>
+            <header class="admin-topbar">
+                <div>
+                    <span class="admin-eyebrow">MANAJEMEN BEASISWA</span>
 
-        <h1>Tambah Beasiswa</h1>
-        <p>Masukkan informasi beasiswa baru.</p>
+                    <h1>Tambah Beasiswa</h1>
 
-        <div class="admin-form">
-            <form action="{{ route('admin.scholarships.store') }}" method="POST">
-                @csrf
+                    <p>Lengkapi informasi beasiswa baru untuk dipublikasikan di Beasify.</p>
+                </div>
+            </header>
 
-                @include('admin.scholarships.form')
-            </form>
-        </div>
+            <div class="admin-form-panel">
 
-    </main>
+                <form action="{{ route('admin.scholarships.store') }}"
+                      method="POST"
+                      class="admin-scholarship-form">
 
-    <footer>
-        <div class="copyright">
-            <p>&copy; 2026 Beasify. All rights reserved.</p>
-        </div>
-    </footer>
+                    @csrf
+
+                    @include('admin.scholarships.form')
+
+                </form>
+
+            </div>
+
+            <footer class="admin-footer">
+                &copy; 2026 Beasify. Admin Workspace.
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

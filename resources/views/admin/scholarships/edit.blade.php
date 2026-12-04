@@ -4,51 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Beasiswa - Beasify</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/beasify.css') }}">
 </head>
-<body>
+<body class="beasify-admin">
 
-    <nav>
-        <h2>Beasify Admin</h2>
+    <div class="admin-layout">
 
-        <div class="nav-menu">
-            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-            <a href="{{ route('home') }}">Lihat Website</a>
+        @include('admin.scholarships.sidebar')
 
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn-logout">
-                    Logout
-                </button>
-            </form>
-        </div>
-    </nav>
+        <main class="admin-main">
 
-    <main class="admin-form-container">
+            <a href="{{ route('admin.dashboard') }}" class="admin-back">
+                &larr; Kembali ke Dashboard
+            </a>
 
-        <a href="{{ route('admin.dashboard') }}" class="back-link">
-            &larr; Kembali ke Dashboard
-        </a>
+            <header class="admin-topbar">
 
-        <h1>Edit Beasiswa</h1>
-        <p>Perbarui informasi {{ $scholarship->name }}.</p>
+                <div>
+                    <span class="admin-eyebrow">MANAJEMEN BEASISWA</span>
 
-        <div class="admin-form">
-            <form action="{{ route('admin.scholarships.update', $scholarship->id) }}" method="POST">
-                @csrf
-                @method('PUT')
+                    <h1>Edit Beasiswa</h1>
 
-                @include('admin.scholarships.form')
-            </form>
-        </div>
+                    <p>Perbarui informasi {{ $scholarship->name }}.</p>
+                </div>
 
-    </main>
+                <a href="{{ route('scholarships.show', $scholarship->id) }}"
+                   class="admin-preview">
 
-    <footer>
-        <div class="copyright">
-            <p>&copy; 2026 Beasify. All rights reserved.</p>
-        </div>
-    </footer>
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7">
+                        <path d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                    Lihat Beasiswa
+
+                </a>
+
+            </header>
+
+            <div class="admin-form-panel">
+
+                <form action="{{ route('admin.scholarships.update', $scholarship->id) }}"
+                      method="POST"
+                      class="admin-scholarship-form">
+
+                    @csrf
+                    @method('PUT')
+
+                    @include('admin.scholarships.form')
+
+                </form>
+
+            </div>
+
+            <footer class="admin-footer">
+                &copy; 2026 Beasify. Admin Workspace.
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

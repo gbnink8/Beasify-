@@ -1,55 +1,113 @@
-<section class="space-y-6">
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Delete Account') }}
-        </h2>
+<section>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
-        </p>
-    </header>
+    <div class="profile-card-heading">
+        <span class="profile-card-icon profile-danger-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+                <path d="M3 6h18"/>
+                <path d="M8 6V3h8v3"/>
+                <path d="M5 6l1 15h12l1-15"/>
+                <path d="M10 10v7M14 10v7"/>
+            </svg>
+        </span>
 
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
+        <div>
+            <h2 class="profile-danger-title">Hapus Akun</h2>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
-            @csrf
-            @method('delete')
+            <p>
+                Akun dan data yang terkait akan dihapus secara
+                permanen. Tindakan ini tidak dapat dibatalkan.
+            </p>
+        </div>
+    </div>
 
-            <h2 class="text-lg font-medium text-gray-900">
-                {{ __('Are you sure you want to delete your account?') }}
+    <button type="button"
+            class="profile-delete"
+            onclick="document.getElementById('delete-account-modal').showModal()">
+        Hapus akun
+    </button>
+
+    <dialog id="delete-account-modal"
+            class="profile-modal"
+            aria-labelledby="delete-account-title">
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7">
+                    <path d="M12 3L2 21h20L12 3Z"/>
+                    <path d="M12 9v5"/>
+                    <circle cx="12" cy="17.5" r=".5"/>
+                </svg>
+            </div>
+
+            <h2 id="delete-account-title">
+                Yakin ingin menghapus akun?
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+            <p>
+                Seluruh data akunmu akan dihapus secara permanen.
+                Masukkan password untuk mengonfirmasi penghapusan.
             </p>
 
-            <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+            <form method="POST"
+                  action="{{ route('profile.destroy') }}"
+                  class="profile-form">
 
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
-                />
+                @csrf
+                @method('DELETE')
 
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
-            </div>
+                <div class="profile-field">
+                    <label for="delete_account_password">
+                        Password
+                    </label>
 
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
+                    <input type="password"
+                           id="delete_account_password"
+                           name="password"
+                           placeholder="Masukkan password akunmu"
+                           autocomplete="current-password"
+                           required>
 
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
-                </x-danger-button>
-            </div>
-        </form>
-    </x-modal>
+                    @error('password', 'userDeletion')
+                        <p class="profile-error">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="profile-modal-actions">
+
+                    <button type="button"
+                            class="profile-cancel"
+                            onclick="document.getElementById('delete-account-modal').close()">
+                        Batal
+                    </button>
+
+                    <button type="submit"
+                            class="profile-delete-confirm">
+                        Hapus akun
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+    @if ($errors->userDeletion->isNotEmpty())
+        <script>
+            document.getElementById('delete-account-modal').showModal();
+        </script>
+    @endif
+
+    <script>
+        const deleteModal = document.getElementById('delete-account-modal');
+
+        deleteModal.addEventListener('close', () => {
+            document.getElementById('delete_account_password').value = '';
+        });
+    </script>
+
 </section>
