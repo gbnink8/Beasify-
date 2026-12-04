@@ -19,7 +19,10 @@ class ScholarshipController extends Controller
         $query = Scholarship::query();
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%')
+                  ->orWhere('provider', 'like', '%' . $request->search . '%');
+            });
         }
 
         if ($request->filled('category')) {
@@ -27,7 +30,10 @@ class ScholarshipController extends Controller
         }
 
         if ($request->filled('education_level')) {
-            $query->where('education_level', $request->education_level);
+            $query->whereRaw(
+                'FIND_IN_SET(?, education_level) > 0',
+                [$request->education_level]
+            );
         }
 
         if ($request->filled('status')) {

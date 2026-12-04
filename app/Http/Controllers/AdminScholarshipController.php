@@ -53,17 +53,22 @@ class AdminScholarshipController extends Controller
 
     private function validateData(Request $request)
     {
-        return $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:255',
             'provider' => 'required|string|max:255',
             'category' => 'required|in:Pemerintah,Swasta,Universitas,Lainnya',
             'description' => 'required|string',
             'requirements' => 'required|string',
             'benefits' => 'required|string',
-            'education_level' => 'required|in:SMA/SMK,D3,D4,S1,S2,S3',
+            'education_level' => 'required|array|min:1',
+            'education_level.*' => 'required|distinct|in:SD,SMP,SMA/SMK,D1,D2,D3,D4,S1,S2,S3,Umum',
             'deadline' => 'required|date',
             'status' => 'required|in:open,closed,upcoming',
             'registration_link' => 'required|url:http,https|max:255',
         ]);
+
+        $data['education_level'] = implode(',', $data['education_level']);
+
+        return $data;
     }
 }

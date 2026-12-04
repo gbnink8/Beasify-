@@ -51,7 +51,6 @@
 
     <main>
 
-        <!-- Header -->
         <section class="list-header">
             <div class="container">
                 <h1>Daftar Beasiswa</h1>
@@ -63,7 +62,6 @@
             </div>
         </section>
 
-        <!-- Pencarian dan filter -->
         <section class="filter-section">
             <div class="container">
 
@@ -73,7 +71,9 @@
                     <div class="filter-group">
                         <label for="search">Cari beasiswa</label>
 
-                        <input type="text" id="search" name="search"
+                        <input type="text"
+                               id="search"
+                               name="search"
                                placeholder="Cari beasiswa..."
                                value="{{ request('search') }}">
                     </div>
@@ -86,7 +86,7 @@
 
                             @foreach (['Pemerintah', 'Swasta', 'Universitas', 'Lainnya'] as $category)
                                 <option value="{{ $category }}"
-                                    {{ request('category') == $category ? 'selected' : '' }}>
+                                    @selected(request('category') == $category)>
                                     {{ $category }}
                                 </option>
                             @endforeach
@@ -99,9 +99,9 @@
                         <select name="education_level" id="education_level">
                             <option value="">Semua jenjang</option>
 
-                            @foreach (['SMA/SMK', 'D3', 'D4', 'S1', 'S2', 'S3'] as $level)
+                            @foreach (['SD', 'SMP', 'SMA/SMK', 'D1', 'D2', 'D3', 'D4', 'S1', 'S2', 'S3', 'Umum'] as $level)
                                 <option value="{{ $level }}"
-                                    {{ request('education_level') == $level ? 'selected' : '' }}>
+                                    @selected(request('education_level') == $level)>
                                     {{ $level }}
                                 </option>
                             @endforeach
@@ -116,7 +116,7 @@
 
                             @foreach (['open', 'closed', 'upcoming'] as $status)
                                 <option value="{{ $status }}"
-                                    {{ request('status') == $status ? 'selected' : '' }}>
+                                    @selected(request('status') == $status)>
                                     {{ ucfirst($status) }}
                                 </option>
                             @endforeach
@@ -139,7 +139,6 @@
             </div>
         </section>
 
-        <!-- Daftar beasiswa -->
         <section class="list-results">
             <div class="container">
 
@@ -173,7 +172,10 @@
 
                             <div class="card-tags">
                                 <span>{{ $scholarship->category }}</span>
-                                <span>{{ $scholarship->education_level }}</span>
+
+                                <span>
+                                    {{ implode(', ', array_map('trim', explode(',', $scholarship->education_level))) }}
+                                </span>
                             </div>
 
                             <div class="card-deadline">
@@ -231,7 +233,6 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
 

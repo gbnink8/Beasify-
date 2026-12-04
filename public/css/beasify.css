@@ -3480,3 +3480,50 @@ body.beasify-admin {
         margin: 18px 18px 0;
     }
 }
+
+.beasify-admin .admin-level-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 4px;
+}
+
+.beasify-admin .admin-level-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #FFFFFF;
+    border: 1px solid #D6E5E0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.beasify-admin .admin-level-option input[type="checkbox"] {
+    appearance: auto;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: #0D9488;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.beasify-admin .admin-level-option span {
+    color: #134E4A;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.beasify-admin .admin-level-option:has(input:checked) {
+    background: #E6F5F2;
+    border-color: #0D9488;
+}
+
+.beasify-admin .admin-level-option:hover {
+    border-color: #0D9488;
+    background: #F1F7F5;
+}
