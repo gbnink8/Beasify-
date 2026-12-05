@@ -11,7 +11,8 @@
     <nav class="navbar">
         <div class="container navbar-inner">
             <a href="{{ route('home') }}" class="brand">
-                Beasify<span>.</span>
+                <img src="{{ asset('images/logo.svg') }}" alt="Logo Beasify" class="beasify-logo">
+                 <span>Beasify</span>
             </a>
 
             <div class="nav-links">
@@ -226,7 +227,8 @@
 
                 <div>
                     <a href="{{ route('home') }}" class="brand">
-                        Beasify<span>.</span>
+                        <img src="{{ asset('images/logo.svg') }}" alt="Logo Beasify" class="beasify-logo">
+                        <span>Beasify</span>
                     </a>
 
                     <p>

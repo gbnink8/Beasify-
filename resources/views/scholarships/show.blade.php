@@ -5,13 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $scholarship->name }} - Beasify</title>
     <link rel="stylesheet" href="{{ asset('css/beasify.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
 </head>
 <body>
 
     <nav class="navbar">
         <div class="container navbar-inner">
             <a href="{{ route('home') }}" class="brand">
-                Beasify<span>.</span>
+                <img src="{{ asset('images/logo.svg') }}" alt="Logo Beasify" class="beasify-logo">
+                 <span>Beasify</span>
             </a>
 
             <div class="nav-links">
@@ -282,7 +284,8 @@
 
                 <div>
                     <a href="{{ route('home') }}" class="brand">
-                        Beasify<span>.</span>
+                        <img src="{{ asset('images/logo.svg') }}" alt="Logo Beasify" class="beasify-logo">
+                        <span>Beasify</span>
                     </a>
 
                     <p>
